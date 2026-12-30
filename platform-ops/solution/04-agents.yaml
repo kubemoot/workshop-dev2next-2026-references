@@ -19,9 +19,6 @@ spec:
   discussKeywords: [node, nodes, gpu, gpus, running, pods, workload, capacity]
   promptRefs: [platform-ops, node-watcher]
   enabledTools: [resources_list, resources_get, pods_list]
-  ragSources:
-    - name: operator-docs
-      topK: 3
   temperature: "0.2"
   maxTokens: 4096
   deployment:

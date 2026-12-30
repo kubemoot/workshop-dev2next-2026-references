@@ -6,11 +6,11 @@ metadata:
   namespace: TEAM
   labels:
     kubemoot.ai/crew: architecture-review
-    kubemoot.ai/role: specialist
+    kubemoot.ai/role: tooler
 spec:
   type: chat
   description: "Checks an ADL specification's structure: every definition described, every name an assertion uses defined."
-  discussRole: specialist
+  discussRole: tooler
   capabilities: [tool-calling]
   discussChannels: [review]
   triageSummary: "Reviews an ADL specification for missing descriptions and assertions about undefined components."
@@ -36,11 +36,11 @@ metadata:
   namespace: TEAM
   labels:
     kubemoot.ai/crew: architecture-review
-    kubemoot.ai/role: specialist
+    kubemoot.ai/role: tooler
 spec:
   type: chat
   description: "Finds rules in an ADL specification that contradict another rule of the same component."
-  discussRole: specialist
+  discussRole: tooler
   capabilities: [tool-calling, reasoning]
   discussChannels: [review]
   triageSummary: "Reviews an ADL specification for a rule that breaks a NEVER of its own component."

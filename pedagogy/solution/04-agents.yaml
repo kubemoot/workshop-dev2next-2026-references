@@ -9,11 +9,11 @@ metadata:
   namespace: TEAM
   labels:
     kubemoot.ai/crew: pedagogy
-    kubemoot.ai/role: specialist
+    kubemoot.ai/role: tooler
 spec:
   type: chat
   description: "Writes quizzes and exercises with answer keys for an introductory Python course, at a given week's level."
-  discussRole: specialist
+  discussRole: tooler
   capabilities: [tool-calling, reasoning]
   discussChannels: [course]
   triageSummary: "Drafts quiz questions, exercises, and answer keys for a given week of the Python course."
@@ -41,11 +41,11 @@ metadata:
   namespace: TEAM
   labels:
     kubemoot.ai/crew: pedagogy
-    kubemoot.ai/role: specialist
+    kubemoot.ai/role: tooler
 spec:
   type: chat
   description: "Checks drafted questions and answer keys against the textbook and the week's level."
-  discussRole: specialist
+  discussRole: tooler
   capabilities: [tool-calling, reasoning]
   discussChannels: [course]
   triageSummary: "Verifies answer keys and flags questions from a later week in a drafted quiz."

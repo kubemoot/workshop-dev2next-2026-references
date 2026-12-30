@@ -2,13 +2,22 @@
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: rules-keeper-system
+  name: rules-keeper
   namespace: TEAM
   labels:
     kubemoot.ai/crew: game-host
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: rules-keeper
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: rules-keeper
+    description: "Keeps the rules and the state of a game played in the chat, and judges every move"
+    use: system
+    ---
+
     DEFINE DOMAIN rules-keeper
     DESCRIPTION Keeps the rules and the state of a game played in the chat, and judges every move
 
@@ -36,13 +45,22 @@ spec:
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: game-inventor-system
+  name: game-inventor
   namespace: TEAM
   labels:
     kubemoot.ai/crew: game-host
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: game-inventor
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: game-inventor
+    description: "Invents new games two or more people can play by typing in a chat"
+    use: system
+    ---
+
     DEFINE DOMAIN game-inventor
     DESCRIPTION Invents new games two or more people can play by typing in a chat
 

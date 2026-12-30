@@ -2,13 +2,22 @@
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: docs-reader-system
+  name: docs-reader
   namespace: TEAM
   labels:
     kubemoot.ai/crew: platform-ops
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: docs-reader
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: docs-reader
+    description: "Answers what Kubemoot's resources, statuses, and behaviour mean, from its documentation"
+    use: system
+    ---
+
     DEFINE DOMAIN docs-reader
     DESCRIPTION Answers what Kubemoot's resources, statuses, and behaviour mean, from its documentation
 
@@ -38,8 +47,8 @@ spec:
   capabilities: [tool-calling, reasoning]
   discussChannels: [cluster]
   triageSummary: "Explains what a Kubemoot status, resource, or behaviour means, from the documentation."
-  discussKeywords: [kubemoot, crew, degraded, pending, ready, status, agent, model, scheduling, mean]
-  promptRefs: [discussion-protocol, response-style, docs-reader-system]
+  discussKeywords: [kubemoot, crew, waitingforcapacity, capacity, pending, ready, status, agent, model, scheduling, mean]
+  promptRefs: [platform-ops, docs-reader]
   # Three passages per question: every passage retrieved is prompt the model must read.
   ragSources:
     - name: operator-docs
@@ -50,7 +59,7 @@ spec:
     replicas: 1
     port: 8080
     env:
-      - name: QUARKUS_LANGCHAIN4J_OLLAMA_TIMEOUT
+      - name: KUBEMOOT_MODEL_TIMEOUT
         value: "10m"
       # No tools: without this, an agent in a namespace with a gateway gets them all.
       - name: KUBEMOOT_GATEWAY_ENABLED

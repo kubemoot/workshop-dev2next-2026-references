@@ -2,13 +2,22 @@
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: node-watcher-system
+  name: node-watcher
   namespace: TEAM
   labels:
     kubemoot.ai/crew: platform-ops
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: node-watcher
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: node-watcher
+    description: "Observes the cluster's nodes and the workloads on them, and reports only what it observed"
+    use: system
+    ---
+
     DEFINE DOMAIN node-watcher
     DESCRIPTION Observes the cluster's nodes and the workloads on them, and reports only what it observed
 
@@ -32,13 +41,22 @@ spec:
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: event-reader-system
+  name: event-reader
   namespace: TEAM
   labels:
     kubemoot.ai/crew: platform-ops
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: event-reader
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: event-reader
+    description: "Explains why workloads are not running, from the cluster's events"
+    use: system
+    ---
+
     DEFINE DOMAIN event-reader
     DESCRIPTION Explains why workloads are not running, from the cluster's events
 

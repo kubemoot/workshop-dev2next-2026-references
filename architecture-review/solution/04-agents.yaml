@@ -15,7 +15,7 @@ spec:
   discussChannels: [review]
   triageSummary: "Reviews an ADL specification for missing descriptions and assertions about undefined components."
   discussKeywords: [adl, review, specification, spec, define, description, assert, never, rule, component]
-  promptRefs: [discussion-protocol, response-style, structure-checker-system]
+  promptRefs: [architecture-review, structure-checker]
   enabledTools: [fetch]
   ragSources:
     - name: adl-material
@@ -26,7 +26,7 @@ spec:
     replicas: 1
     port: 8080
     env:
-      - name: QUARKUS_LANGCHAIN4J_OLLAMA_TIMEOUT
+      - name: KUBEMOOT_MODEL_TIMEOUT
         value: "10m"
 ---
 apiVersion: kubemoot.ai/v1alpha1
@@ -45,7 +45,7 @@ spec:
   discussChannels: [review]
   triageSummary: "Reviews an ADL specification for a rule that breaks a NEVER of its own component."
   discussKeywords: [adl, review, specification, never, contradict, conflict, rule]
-  promptRefs: [discussion-protocol, response-style, contradiction-checker-system]
+  promptRefs: [architecture-review, contradiction-checker]
   enabledTools: [fetch]
   ragSources:
     - name: adl-material
@@ -56,5 +56,5 @@ spec:
     replicas: 1
     port: 8080
     env:
-      - name: QUARKUS_LANGCHAIN4J_OLLAMA_TIMEOUT
+      - name: KUBEMOOT_MODEL_TIMEOUT
         value: "10m"

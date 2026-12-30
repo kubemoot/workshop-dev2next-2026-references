@@ -2,13 +2,22 @@
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: material-writer-system
+  name: material-writer
   namespace: TEAM
   labels:
     kubemoot.ai/crew: pedagogy
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: material-writer
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: material-writer
+    description: "Writes quizzes, exercises, and answer keys for an introductory Python course, at the level of a given week"
+    use: system
+    ---
+
     DEFINE DOMAIN material-writer
     DESCRIPTION Writes quizzes, exercises, and answer keys for an introductory Python course, at the level of a given week
 
@@ -33,13 +42,22 @@ spec:
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: material-checker-system
+  name: material-checker
   namespace: TEAM
   labels:
     kubemoot.ai/crew: pedagogy
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: material-checker
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: material-checker
+    description: "Checks drafted questions and answer keys against the textbook and the week asked for"
+    use: system
+    ---
+
     DEFINE DOMAIN material-checker
     DESCRIPTION Checks drafted questions and answer keys against the textbook and the week asked for
 

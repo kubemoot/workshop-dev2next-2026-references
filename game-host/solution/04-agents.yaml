@@ -16,7 +16,7 @@ spec:
   discussChannels: [games]
   triageSummary: "Plays and judges games in progress: rules, the board, the next move, wins and draws."
   discussKeywords: [game, play, rules, move, board, turn, win, draw, tic-tac-toe, nim, hangman, questions]
-  promptRefs: [discussion-protocol, response-style, rules-keeper-system]
+  promptRefs: [game-host, rules-keeper]
   enabledTools: [fetch]
   ragSources:
     - name: game-rules
@@ -27,7 +27,7 @@ spec:
     replicas: 1
     port: 8080
     env:
-      - name: QUARKUS_LANGCHAIN4J_OLLAMA_TIMEOUT
+      - name: KUBEMOOT_MODEL_TIMEOUT
         value: "10m"
 ---
 apiVersion: kubemoot.ai/v1alpha1
@@ -46,12 +46,12 @@ spec:
   discussChannels: [games]
   triageSummary: "Makes up a new game on request and teaches its rules; not for moves in a game already being played."
   discussKeywords: [invent, new, create, design, make up, game]
-  promptRefs: [discussion-protocol, response-style, game-inventor-system]
+  promptRefs: [game-host, game-inventor]
   temperature: "0.8"
   maxTokens: 2048
   deployment:
     replicas: 1
     port: 8080
     env:
-      - name: QUARKUS_LANGCHAIN4J_OLLAMA_TIMEOUT
+      - name: KUBEMOOT_MODEL_TIMEOUT
         value: "10m"

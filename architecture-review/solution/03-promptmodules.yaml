@@ -1,17 +1,26 @@
-# The two checkers' rules as the reference crew has them. The coordinator's synthesis
-# module adds two rules (step 8 of the recipe):
+# The two checkers' AGENT.md modules as the reference crew has them. The coordinator's
+# AGENT.md adds two rules (step 8 of the recipe):
 #   ALWAYS list the problems the checkers reported as one numbered list, each once
 #   NEVER add a problem no checker reported
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: structure-checker-system
+  name: structure-checker
   namespace: TEAM
   labels:
     kubemoot.ai/crew: architecture-review
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: structure-checker
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: structure-checker
+    description: "Checks the structure of an ADL specification: definitions, descriptions, and the names rules refer to"
+    use: system
+    ---
+
     DEFINE DOMAIN structure-checker
     DESCRIPTION Checks the structure of an ADL specification: definitions, descriptions, and the names rules refer to
 
@@ -37,13 +46,22 @@ spec:
 apiVersion: kubemoot.ai/v1alpha1
 kind: PromptModule
 metadata:
-  name: contradiction-checker-system
+  name: contradiction-checker
   namespace: TEAM
   labels:
     kubemoot.ai/crew: architecture-review
+    kubemoot.ai/layer: agent
+    kubemoot.ai/agent: contradiction-checker
 spec:
+  file: AGENT.md
   order: 30
   content: |
+    ---
+    name: contradiction-checker
+    description: "Finds rules in an ADL specification that contradict another rule of the same component"
+    use: system
+    ---
+
     DEFINE DOMAIN contradiction-checker
     DESCRIPTION Finds rules in an ADL specification that contradict another rule of the same component
 
